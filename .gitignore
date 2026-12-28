@@ -1,0 +1,39 @@
+
+# Maven
+target/
+**/target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build files
+build/
+out/
+
+# Sensitive local configuration
+application-local.properties
+application-local.yml
+# Kubernetes secrets - never commit actual secrets
+**/mysql-secret.yaml
+**/mysql-secret.yml
+**/application-secret.properties
+**/application-secret.yml
+
+# Maven generated files
+**/${project.build.directory}/**
+**/target/**
+

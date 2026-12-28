@@ -1,0 +1,52 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: transaction-service
+  namespace: upi-application
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: transaction-service
+
+  template:
+    metadata:
+      labels:
+        app: transaction-service
+
+    spec:
+      containers:
+        - name: transaction-service
+
+          image: upi-transaction-service:v3
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8083
+              name: http
+
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: kubernetes
+
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://mysql-service.upi-infrastructure.svc.cluster.local:3306/upi_transaction_db
+
+            - name: SPRING_DATASOURCE_USERNAME
+              value: root
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_ROOT_PASSWORD
+
+            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+              value: http://eureka-service.upi-infrastructure.svc.cluster.local:8761/eureka/
+
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: kafka-0.kafka-headless.upi-infrastructure.svc.cluster.local:9092

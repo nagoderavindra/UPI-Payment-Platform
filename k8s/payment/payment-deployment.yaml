@@ -1,0 +1,70 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-service
+  namespace: upi-application
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: payment-service
+
+  template:
+    metadata:
+      labels:
+        app: payment-service
+
+    spec:
+      containers:
+        - name: payment-service
+          image: upi-payment-service:v5
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8085
+
+          env:
+            - name: SPRING_APPLICATION_NAME
+              value: payment-service
+
+            - name: SERVER_PORT
+              value: "8085"
+
+            - name: SPRING_PROFILES_ACTIVE
+              value: kubernetes
+
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://mysql-service.upi-infrastructure.svc.cluster.local:3306/upi_payment_db
+
+            - name: SPRING_DATASOURCE_USERNAME
+              value: root
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: MYSQL_ROOT_PASSWORD
+
+            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+              value: http://eureka-service.upi-infrastructure.svc.cluster.local:8761/eureka/
+
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: kafka-0.kafka-headless.upi-infrastructure.svc.cluster.local:9092
+
+            - name: SPRING_KAFKA_CONSUMER_GROUP_ID
+              value: payment-group
+
+            - name: SPRING_KAFKA_CONSUMER_AUTO_OFFSET_RESET
+              value: earliest
+
+            - name: SPRING_KAFKA_CONSUMER_PROPERTIES_SPRING_JSON_TRUSTED_PACKAGES
+              value: "*"
+
+            - name: SPRING_KAFKA_CONSUMER_PROPERTIES_SPRING_JSON_VALUE_DEFAULT_TYPE
+              value: com.ravindra.upi.payment.event.TransactionCreatedEvent
+
+            - name: SPRING_KAFKA_CONSUMER_PROPERTIES_SPRING_JSON_USE_TYPE_HEADERS
+              value: "false"
