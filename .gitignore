@@ -2,31 +2,42 @@
 # Maven
 target/
 **/target/
+.mvn/wrapper/maven-wrapper.jar
 
 # IntelliJ IDEA
 .idea/
 *.iml
+*.iws
+*.ipr
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
 
 # Environment and secrets
 .env
 .env.*
 !.env.example
 
-# Logs
-*.log
-logs/
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Build files
-build/
-out/
-
 # Sensitive local configuration
 application-local.properties
 application-local.yml
+
 # Kubernetes secrets - never commit actual secrets
 **/mysql-secret.yaml
 **/mysql-secret.yml
@@ -37,3 +48,17 @@ application-local.yml
 **/${project.build.directory}/**
 **/target/**
 
+# Build files
+build/
+out/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Spring Boot help
+HELP.md
